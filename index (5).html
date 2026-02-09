@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprender Jugando - Educación Infantil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fef5e7 0%, #ffeaa7 50%, #fdcb6e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #ffd700;
+            object-fit: cover;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .header-text {
+            flex: 1;
+            color: white;
+        }
+
+        .header-text h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: slideInRight 1s ease-out;
+        }
+
+        .header-text p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            text-align: justify;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            animation: slideInRight 1.2s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Main Content */
+        main {
+            padding: 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #e74c3c;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #e74c3c, #3498db);
+            border-radius: 2px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Entradas Grid */
+        .entradas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .entrada-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .entrada-card:nth-child(1) { animation-delay: 0.1s; }
+        .entrada-card:nth-child(2) { animation-delay: 0.2s; }
+        .entrada-card:nth-child(3) { animation-delay: 0.3s; }
+        .entrada-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .entrada-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .entrada-card.red {
+            border-top: 5px solid #e74c3c;
+        }
+
+        .entrada-card.yellow {
+            border-top: 5px solid #f1c40f;
+        }
+
+        .entrada-card.blue {
+            border-top: 5px solid #3498db;
+        }
+
+        .entrada-card.red-alt {
+            border-top: 5px solid #c0392b;
+        }
+
+        .entrada-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .entrada-card:hover .entrada-img {
+            transform: scale(1.05);
+        }
+
+        .entrada-title {
+            padding: 20px;
+            font-size: 1.4em;
+            color: #2c3e50;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Ventana flotante */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .popup-overlay.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .popup-content {
+            background: white;
+            border-radius: 25px;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+            animation: popupSlide 0.4s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes popupSlide {
+            from {
+                transform: scale(0.8) translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-close:hover {
+            background: #c0392b;
+            transform: rotate(90deg);
+        }
+
+        .popup-content h3 {
+            color: #e74c3c;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .popup-content .content-text {
+            text-align: justify;
+            line-height: 1.8;
+            font-size: 1.1em;
+            color: #34495e;
+            margin-bottom: 30px;
+        }
+
+        .comments-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 3px solid #3498db;
+        }
+
+        .comments-section h4 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .comment-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #3498db;
+            border-radius: 15px;
+            font-size: 1em;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .comment-input:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .comment-button {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .comment-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .comments-list {
+            margin-top: 20px;
+        }
+
+        .comment-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #f1c40f;
+            animation: slideInLeft 0.5s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .comment-item strong {
+            color: #e74c3c;
+        }
+
+        /* Sección Foro */
+        .foro-section {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            padding: 40px;
+            border-radius: 25px;
+            margin: 50px 0;
+            color: white;
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .foro-section h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .foro-section .content-text {
+            text-align: justify;
+            line-height: 1.8;
+            font-size: 1.2em;
+            margin-bottom: 25px;
+        }
+
+        .foro-section textarea {
+            width: 100%;
+            padding: 20px;
+            border-radius: 15px;
+            border: none;
+            font-size: 1em;
+            margin-bottom: 15px;
+            min-height: 100px;
+        }
+
+        .foro-section button {
+            background: #f1c40f;
+            color: #2c3e50;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(241, 196, 15, 0.4);
+        }
+
+        .foro-section button:hover {
+            background: #f39c12;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(241, 196, 15, 0.5);
+        }
+
+        /* Reflexión Final */
+        .reflexion-section {
+            background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+            padding: 40px;
+            border-radius: 25px;
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(241, 196, 15, 0.3);
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .reflexion-section h2 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .reflexion-section .content-text {
+            text-align: justify;
+            line-height: 1.8;
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 0;
+        }
+
+        footer p {
+            font-size: 1.1em;
+        }
+
+        /* Scrollbar personalizado */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #e74c3c, #3498db);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #c0392b, #2980b9);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-text h1 {
+                font-size: 2em;
+            }
+
+            .section-title {
+                font-size: 1.8em;
+            }
+
+            .popup-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="data:image/png;base64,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" alt="Perfil Aprender Jugando" class="profile-img">
+            <div class="header-text">
+                <h1>🎨 Aprender Jugando en Educación Infantil</h1>
+                <p>Este blog trata sobre la educación infantil y diferentes formas de enseñar a los niños pequeños de manera divertida y creativa, aquí se compartirán ideas, actividades y reflexiones para mejorar el aprendizaje usando juegos, lectura y tecnología.</p>
+            </div>
+        </header>
+
+        <main>
+            <h2 class="section-title">📚 Entradas Educativas</h2>
+            
+            <div class="entradas-grid">
+                <!-- Entrada 1 -->
+                <div class="entrada-card red" onclick="openPopup('popup1')">
+                    <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600&h=400&fit=crop" alt="Niños jugando" class="entrada-img">
+                    <div class="entrada-title">🎮 El juego como forma de aprendizaje</div>
+                </div>
+
+                <!-- Entrada 2 -->
+                <div class="entrada-card yellow" onclick="openPopup('popup2')">
+                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&h=400&fit=crop" alt="Cuentos infantiles" class="entrada-img">
+                    <div class="entrada-title">📖 Cómo ayudar a los niños a desarrollar el lenguaje</div>
+                </div>
+
+                <!-- Entrada 3 -->
+                <div class="entrada-card blue" onclick="openPopup('popup3')">
+                    <img src="https://images.unsplash.com/photo-1513128034602-7814ccaddd4e?w=600&h=400&fit=crop" alt="Niños coloreando" class="entrada-img">
+                    <div class="entrada-title">✋ Actividades para la motricidad fina</div>
+                </div>
+
+                <!-- Entrada 4 -->
+                <div class="entrada-card red-alt" onclick="openPopup('popup4')">
+                    <img src="https://images.unsplash.com/photo-1596496050755-c923e73e42e1?w=600&h=400&fit=crop" alt="Niños con tablet" class="entrada-img">
+                    <div class="entrada-title">💻 La tecnología en la educación infantil</div>
+                </div>
+            </div>
+
+            <!-- Sección Foro -->
+            <div class="foro-section">
+                <h2>💭 ¿La tecnología ayuda o distrae a los niños?</h2>
+                <div class="content-text">
+                    Hoy en día los niños usan celulares, tabletas y computadoras desde muy pequeños, en la escuela la tecnología puede ayudar a aprender de forma más divertida, pero también puede distraer si no se usa bien. ¿Qué piensas tú? ¿Crees que la tecnología ayuda o perjudica el aprendizaje de los niños? Deja tu opinión en los comentarios.
+                </div>
+                <textarea placeholder="Escribe tu opinión aquí..." id="foroInput"></textarea>
+                <button onclick="agregarOpinionForo()">Publicar Opinión</button>
+                <div class="comments-list" id="foroComments"></div>
+            </div>
+
+            <!-- Reflexión Final -->
+            <div class="reflexion-section">
+                <h2>🌟 Reflexión sobre las TIC en Educación</h2>
+                <div class="content-text">
+                    Las TIC son muy importantes en la educación actual, porque ayudan a que las clases sean más dinámicas y divertidas, los estudiantes pueden aprender con videos, juegos educativos y plataformas digitales, lo que hace que el aprendizaje sea más interesante. Un blog educativo también es una buena herramienta, porque permite compartir información, actividades y opiniones en un solo lugar, además facilita la comunicación entre el docente y los estudiantes, ya que se pueden hacer comentarios y debates. Como futuro docente, pienso que es importante usar la tecnología de forma correcta, para motivar a los niños y ayudarlos a aprender mejor, porque vivimos en una época donde la tecnología forma parte de la vida diaria.
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>✨ Aprender Jugando - 2026 | Educación con amor y creatividad 💙💛❤️</p>
+        </footer>
+    </div>
+
+    <!-- Popups para cada entrada -->
+    <!-- Popup 1 -->
+    <div class="popup-overlay" id="popup1">
+        <div class="popup-content">
+            <button class="popup-close" onclick="closePopup('popup1')">×</button>
+            <h3>🎮 El juego como forma de aprendizaje</h3>
+            <div class="content-text">
+                El juego es una de las formas más importantes en las que los niños pequeños aprenden, porque mientras juegan se sienten libres, felices y con ganas de explorar todo lo que hay a su alrededor, cuando un niño juega no solo se divierte, también desarrolla su imaginación, aprende a compartir, a respetar turnos y a resolver pequeños problemas por sí mismo, además el juego ayuda a fortalecer la comunicación, la creatividad y la confianza en sí mismos, también les permite expresar sus emociones y entender mejor a los demás, por eso en la educación infantil el juego no es una pérdida de tiempo, sino una herramienta educativa muy valiosa que permite que los niños aprendan de forma natural, activa y sin presión.
+            </div>
+            <div class="comments-section">
+                <h4>💬 Comentarios</h4>
+                <input type="text" class="comment-input" placeholder="Escribe tu comentario..." id="comment1">
+                <button class="comment-button" onclick="agregarComentario('comment1', 'comments1')">Comentar</button>
+                <div class="comments-list" id="comments1"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup 2 -->
+    <div class="popup-overlay" id="popup2">
+        <div class="popup-content">
+            <button class="popup-close" onclick="closePopup('popup2')">×</button>
+            <h3>📖 Cómo ayudar a los niños a desarrollar el lenguaje</h3>
+            <div class="content-text">
+                El desarrollo del lenguaje es fundamental en los primeros años de vida, porque gracias a él los niños pueden expresar lo que sienten, lo que piensan y lo que necesitan, además les ayuda a comunicarse mejor con los demás y a comprender lo que ocurre a su alrededor, los docentes y las familias pueden ayudar leyendo cuentos, cantando canciones, conversando con ellos todos los días y haciéndoles preguntas sencillas, estas actividades hacen que los niños aprendan nuevas palabras, mejoren su pronunciación y pierdan el miedo a hablar frente a otros, también es importante escuchar a los niños con atención y darles tiempo para expresarse, porque así se sienten valorados y seguros, cuando el lenguaje se estimula desde pequeños, los niños tienen más facilidad para aprender a leer, escribir y participar en clase.
+            </div>
+            <div class="comments-section">
+                <h4>💬 Comentarios</h4>
+                <input type="text" class="comment-input" placeholder="Escribe tu comentario..." id="comment2">
+                <button class="comment-button" onclick="agregarComentario('comment2', 'comments2')">Comentar</button>
+                <div class="comments-list" id="comments2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup 3 -->
+    <div class="popup-overlay" id="popup3">
+        <div class="popup-content">
+            <button class="popup-close" onclick="closePopup('popup3')">×</button>
+            <h3>✋ Actividades para la motricidad fina</h3>
+            <div class="content-text">
+                La motricidad fina es la habilidad que permite a los niños controlar los movimientos pequeños de las manos y los dedos, esta habilidad es muy importante para tareas como escribir, dibujar, abotonar la ropa, amarrar los cordones o usar utensilios al comer, algunas actividades que ayudan a desarrollarla son colorear, recortar figuras, jugar con plastilina, ensartar cuentas, armar rompecabezas o hacer manualidades sencillas, aunque parezcan juegos simples, estas actividades fortalecen los músculos de las manos, mejoran la coordinación entre los ojos y las manos y ayudan a que los niños tengan más control de sus movimientos, todo esto es necesario para que más adelante puedan escribir con mayor facilidad y realizar otras tareas escolares con seguridad.
+            </div>
+            <div class="comments-section">
+                <h4>💬 Comentarios</h4>
+                <input type="text" class="comment-input" placeholder="Escribe tu comentario..." id="comment3">
+                <button class="comment-button" onclick="agregarComentario('comment3', 'comments3')">Comentar</button>
+                <div class="comments-list" id="comments3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup 4 -->
+    <div class="popup-overlay" id="popup4">
+        <div class="popup-content">
+            <button class="popup-close" onclick="closePopup('popup4')">×</button>
+            <h3>💻 La tecnología en la educación infantil</h3>
+            <div class="content-text">
+                La tecnología forma parte de la vida diaria de los niños, por eso también puede utilizarse como una herramienta educativa dentro del aula, las tabletas, los juegos interactivos, las aplicaciones educativas y los videos didácticos pueden hacer que el aprendizaje sea más divertido, visual y dinámico, lo que aumenta la motivación de los estudiantes y su interés por participar, sin embargo, es importante que el uso de la tecnología sea controlado y tenga objetivos educativos claros, para que no se convierta en una distracción o en un uso excesivo, los docentes deben seleccionar contenidos adecuados para la edad y combinar la tecnología con actividades físicas, juegos y trabajo en grupo, cuando se usa correctamente, la tecnología puede ayudar a reforzar contenidos, estimular la curiosidad, desarrollar habilidades digitales y apoyar el aprendizaje de una manera más moderna y atractiva.
+            </div>
+            <div class="comments-section">
+                <h4>💬 Comentarios</h4>
+                <input type="text" class="comment-input" placeholder="Escribe tu comentario..." id="comment4">
+                <button class="comment-button" onclick="agregarComentario('comment4', 'comments4')">Comentar</button>
+                <div class="comments-list" id="comments4"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPopup(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePopup(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function agregarComentario(inputId, listId) {
+            const input = document.getElementById(inputId);
+            const list = document.getElementById(listId);
+            const text = input.value.trim();
+            
+            if (text) {
+                const commentDiv = document.createElement('div');
+                commentDiv.className = 'comment-item';
+                commentDiv.innerHTML = `<strong>Usuario:</strong> ${text}`;
+                list.appendChild(commentDiv);
+                input.value = '';
+            }
+        }
+
+        function agregarOpinionForo() {
+            const input = document.getElementById('foroInput');
+            const list = document.getElementById('foroComments');
+            const text = input.value.trim();
+            
+            if (text) {
+                const commentDiv = document.createElement('div');
+                commentDiv.className = 'comment-item';
+                commentDiv.innerHTML = `<strong>Opinión:</strong> ${text}`;
+                list.appendChild(commentDiv);
+                input.value = '';
+            }
+        }
+
+        // Cerrar popup al hacer clic fuera
+        document.querySelectorAll('.popup-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
